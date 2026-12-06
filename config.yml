@@ -19,12 +19,4 @@ jobs:
           pkg-manager: pip
       - run:
           name: Run tests
-          command: |
-            pytest -v
-            echo "All tests ran successfully"
-            
-          name: Test failure notification
-          if: failure()
-          run: |
-            echo "❌ Tests failed! Check the logs above for details."
-            exit 1
+          command: circleci testsuite run "ci tests" --runner=pytest
