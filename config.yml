@@ -1,22 +1,25 @@
 version: 2.1
+
 orbs:
   python: circleci/python@2.1.1
 
-workflows:
-  build-app-with-test:
-    jobs:
-      - build-and-test
 jobs:
   build-and-test:
-    docker:
-      - image: cimg/python:3.9
+    # Uses CircleCI's pre-built Python Docker image
+    executor: python/default
     steps:
       - checkout
+      # Automatically installs packages from requirements.txt and caches them
       - python/install-packages:
-          pkg-manager: pip
-      - python/install-packages:
-          pip-dependency-file: requirements.txt
           pkg-manager: pip
       - run:
           name: Run tests
-          command: circleci testsuite run "ci tests" --runner=pytest
+          command: pytest --junitxml=test-results/junit.xml
+      # Saves test summaries so CircleCI can display pass/fail metrics in the UI
+      - store_test_results:
+          path: test-results
+
+workflows:
+  test-pipeline:
+    jobs:
+      - build-and-test
