@@ -21,4 +21,10 @@ jobs:
           name: Run tests
           command: |
             pytest -v
-            echo "All tests ran sucessfully"
+            echo "All tests ran successfully"
+            
+          name: Test failure notification
+          if: failure()
+          run: |
+            echo "❌ Tests failed! Check the logs above for details."
+            exit 1
